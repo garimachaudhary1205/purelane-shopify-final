@@ -1,0 +1,101 @@
+{%- comment -%}
+  ============================================================
+  PURELANE BUNDLES  (#bundles)
+  Intro panel + 3-up pricing tiers (one flagged "best"). Each tier
+  is a block: tag, product art row (1–5, "five" layout when 5),
+  quantity, pricing, per-product note, newline-separated features,
+  and a CTA whose style follows the "best" flag.
+  ============================================================
+{%- endcomment -%}
+<section class="sec" id="{{ section.settings.anchor | default: 'bundles' }}" data-scene="{{ section.settings.scene | default: 3 }}">
+  <div class="wrap">
+    <div class="glass sec-pad rv" style="margin-bottom:16px">
+      <div class="panel-head" style="margin-bottom:0">
+        {%- if section.settings.kicker != blank -%}<span class="kicker">{{ section.settings.kicker }}</span>{%- endif -%}
+        <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+        {%- if section.settings.lede != blank -%}<p class="lede" style="margin:0 auto">{{ section.settings.lede }}</p>{%- endif -%}
+      </div>
+    </div>
+    <div class="tiers">
+      {%- for block in section.blocks -%}
+        {%- assign pc = block.settings.pix_count | default: 1 -%}
+        {%- assign d = forloop.index0 -%}
+        <article class="glass tier{% if block.settings.best %} best{% endif %} rv{% if d == 1 %} rv-d2{% elsif d == 2 %} rv-d3{% endif %}" {{ block.shopify_attributes }}>
+          <span class="tag">{{ block.settings.tag }}</span>
+          <div class="tierpix{% if pc >= 5 %} five{% endif %}" aria-hidden="true">
+            {%- for i in (1..pc) -%}
+              {%- assign art = block.settings['pix' | append: i] -%}
+              {%- assign alt = block.settings['pix' | append: i | append: '_alt'] -%}
+              <span class="pimg {{ art }}" role="img" aria-label="{{ alt | escape }}"></span>
+            {%- endfor -%}
+          </div>
+          <div class="qty">{{ block.settings.qty }}<small>{{ block.settings.unit | default: 'Products' }}</small></div>
+          <div class="price">{{ block.settings.price }} {% if block.settings.compare_at != blank %}<s>{{ block.settings.compare_at }}</s>{% endif %}</div>
+          {%- if block.settings.per_note != blank -%}<p class="body-s" style="font-size:12px">{{ block.settings.per_note }}</p>{%- endif -%}
+          <ul>
+            {%- assign feats = block.settings.features | newline_to_br | split: '<br />' -%}
+            {%- for f in feats -%}
+              {%- assign ff = f | strip -%}
+              {%- if ff != blank -%}<li>{% render 'purelane-icon', name: 'check' %}{{ ff }}</li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+          <a class="btn {% if block.settings.best %}btn-primary{% else %}btn-ghost{% endif %}" href="{{ block.settings.button_link | default: '#shop' }}">{{ block.settings.button_label | default: 'Build this box' }}{% if block.settings.best %} {% render 'purelane-icon', name: 'arrow' %}{% endif %}</a>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bundles",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Build your bundle" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One box. Every room." },
+    { "type": "textarea", "id": "lede", "label": "Intro text", "default": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way." },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "bundles" },
+    { "type": "range", "id": "scene", "label": "Scene depth", "min": 1, "max": 4, "step": 1, "default": 3 }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Tier",
+      "settings": [
+        { "type": "checkbox", "id": "best", "label": "Highlight as best value", "default": false },
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Starter" },
+        { "type": "range", "id": "pix_count", "label": "Products shown in art row", "min": 1, "max": 5, "step": 1, "default": 1 },
+        { "type": "select", "id": "pix1", "label": "Art 1", "default": "p-combo2", "options": [ { "value": "p-combo2", "label": "Combo pack" }, { "value": "p-kitchen", "label": "Kitchen" }, { "value": "p-tap", "label": "Tap" }, { "value": "p-dish", "label": "Dishwash" }, { "value": "p-floor", "label": "Floor" }, { "value": "p-toilet", "label": "Toilet" }, { "value": "p-laundry", "label": "Laundry" } ] },
+        { "type": "text", "id": "pix1_alt", "label": "Art 1 alt", "default": "Purelane tap cleaner and kitchen cleaner combo pack" },
+        { "type": "select", "id": "pix2", "label": "Art 2", "default": "p-tap", "options": [ { "value": "p-kitchen", "label": "Kitchen" }, { "value": "p-tap", "label": "Tap" }, { "value": "p-dish", "label": "Dishwash" }, { "value": "p-floor", "label": "Floor" }, { "value": "p-toilet", "label": "Toilet" }, { "value": "p-laundry", "label": "Laundry" } ] },
+        { "type": "text", "id": "pix2_alt", "label": "Art 2 alt", "default": "Purelane tap cleaner and limescale remover" },
+        { "type": "select", "id": "pix3", "label": "Art 3", "default": "p-dish", "options": [ { "value": "p-kitchen", "label": "Kitchen" }, { "value": "p-tap", "label": "Tap" }, { "value": "p-dish", "label": "Dishwash" }, { "value": "p-floor", "label": "Floor" }, { "value": "p-toilet", "label": "Toilet" }, { "value": "p-laundry", "label": "Laundry" } ] },
+        { "type": "text", "id": "pix3_alt", "label": "Art 3 alt", "default": "Purelane organic dishwash liquid gel" },
+        { "type": "select", "id": "pix4", "label": "Art 4", "default": "p-toilet", "options": [ { "value": "p-kitchen", "label": "Kitchen" }, { "value": "p-tap", "label": "Tap" }, { "value": "p-dish", "label": "Dishwash" }, { "value": "p-floor", "label": "Floor" }, { "value": "p-toilet", "label": "Toilet" }, { "value": "p-laundry", "label": "Laundry" } ] },
+        { "type": "text", "id": "pix4_alt", "label": "Art 4 alt", "default": "Purelane non-toxic toilet cleaner" },
+        { "type": "select", "id": "pix5", "label": "Art 5", "default": "p-laundry", "options": [ { "value": "p-kitchen", "label": "Kitchen" }, { "value": "p-tap", "label": "Tap" }, { "value": "p-dish", "label": "Dishwash" }, { "value": "p-floor", "label": "Floor" }, { "value": "p-toilet", "label": "Toilet" }, { "value": "p-laundry", "label": "Laundry" } ] },
+        { "type": "text", "id": "pix5_alt", "label": "Art 5 alt", "default": "Purelane non-toxic laundry detergent" },
+        { "type": "header", "content": "Details" },
+        { "type": "text", "id": "qty", "label": "Quantity number", "default": "2" },
+        { "type": "text", "id": "unit", "label": "Unit label", "default": "Products" },
+        { "type": "text", "id": "price", "label": "Price", "default": "₹349" },
+        { "type": "text", "id": "compare_at", "label": "Compare-at price", "default": "₹598" },
+        { "type": "text", "id": "per_note", "label": "Per-product note", "default": "Flat ₹174 per product" },
+        { "type": "textarea", "id": "features", "label": "Features (one per line)", "default": "Pick any two products\nFree shipping across India" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Build this box" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundles",
+      "blocks": [
+        { "type": "tier", "settings": { "tag": "Starter", "pix_count": 1, "pix1": "p-combo2", "pix1_alt": "Purelane tap cleaner and kitchen cleaner combo pack", "qty": "2", "unit": "Products", "price": "₹349", "compare_at": "₹598", "per_note": "Flat ₹174 per product", "features": "Pick any two products\nFree shipping across India", "button_label": "Build this box" } },
+        { "type": "tier", "settings": { "best": true, "tag": "Most popular", "pix_count": 3, "pix1": "p-kitchen", "pix1_alt": "Purelane foaming kitchen cleaner", "pix2": "p-tap", "pix2_alt": "Purelane tap cleaner and limescale remover", "pix3": "p-dish", "pix3_alt": "Purelane organic dishwash liquid gel", "qty": "3", "unit": "Products", "price": "₹499", "compare_at": "₹897", "per_note": "Flat ₹166 per product", "features": "Pick any three products\nCovers kitchen and laundry\nFree shipping across India", "button_label": "Build this box" } },
+        { "type": "tier", "settings": { "tag": "Whole home", "pix_count": 5, "pix1": "p-kitchen", "pix1_alt": "Purelane foaming kitchen cleaner", "pix2": "p-tap", "pix2_alt": "Purelane tap cleaner and limescale remover", "pix3": "p-floor", "pix3_alt": "Purelane natural herbal floor cleaner", "pix4": "p-toilet", "pix4_alt": "Purelane non-toxic toilet cleaner", "pix5": "p-laundry", "pix5_alt": "Purelane non-toxic laundry detergent", "qty": "5", "unit": "Products", "price": "₹799", "compare_at": "₹1495", "per_note": "Flat ₹160 per product", "features": "Pick any five products\nEvery room in one order\nFree shipping across India", "button_label": "Build this box" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

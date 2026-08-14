@@ -65,14 +65,6 @@
 
     {{ content_for_header }}
 
-    {%- comment -%} Purelane homepage assets — scoped to the index template only {%- endcomment -%}
-    {%- if template.name == 'index' -%}
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-      {{ 'purelane-base.css' | asset_url | stylesheet_tag }}
-    {%- endif -%}
-
     {%- liquid
       assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
       assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
@@ -327,6 +319,18 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+
+    {%- comment -%}
+      Purelane homepage assets — loaded LAST in <head> (after Dawn's base.css)
+      so Purelane rules win the shared class names (.card/.price/.badge/etc.).
+      Scoped to the index template; the rest of the Dawn store is untouched.
+    {%- endcomment -%}
+    {%- if template.name == 'index' -%}
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+      {{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">

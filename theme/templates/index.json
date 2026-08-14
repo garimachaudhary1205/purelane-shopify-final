@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "ticker": { "type": "purelane-ticker" },
+    "header": {
+      "type": "purelane-header",
+      "blocks": {
+        "r1": { "type": "rail_dot", "settings": { "anchor": "#top", "label": "Hero" } },
+        "r2": { "type": "rail_dot", "settings": { "anchor": "#reviews", "label": "Reviews" } },
+        "r3": { "type": "rail_dot", "settings": { "anchor": "#combos", "label": "Combos" } },
+        "r4": { "type": "rail_dot", "settings": { "anchor": "#bundles", "label": "Bundles" } },
+        "r5": { "type": "rail_dot", "settings": { "anchor": "#shop", "label": "Shop" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5"]
+    },
+    "hero": { "type": "purelane-hero" },
+    "reviews": { "type": "purelane-reviews" },
+    "combos": { "type": "purelane-combos" },
+    "bundles": { "type": "purelane-bundles" },
+    "product-grid": { "type": "purelane-product-grid" }
+  },
+  "order": ["ticker", "header", "hero", "reviews", "combos", "bundles", "product-grid"]
+}

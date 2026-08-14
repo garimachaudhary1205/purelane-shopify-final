@@ -33,7 +33,13 @@
           <h4>{{ block.settings.title }}</h4>
           <div class="rate"><b>{{ block.settings.rating_stars }}</b> &middot; {{ block.settings.reviews_count }} reviews</div>
           <div class="pr"><strong>{{ block.settings.price }}</strong>{% if block.settings.compare_at != blank %}<s>{{ block.settings.compare_at }}</s>{% endif %}{% if block.settings.save != blank %}<em>{{ block.settings.save }}</em>{% endif %}</div>
-          {%- if block.settings.button_link != blank -%}
+          {%- if block.settings.product != blank -%}
+            {%- assign p = block.settings.product -%}
+            {%- form 'product', p, class: 'card-atc' -%}
+              <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+              <button class="btn btn-ghost btn-sm" type="submit"{% unless p.available %} disabled{% endunless %}>{% if p.available %}{{ block.settings.button_label | default: 'Add to cart' }}{% else %}Sold out{% endif %}</button>
+            {%- endform -%}
+          {%- elsif block.settings.button_link != blank -%}
             <a class="btn btn-ghost btn-sm" href="{{ block.settings.button_link }}">{{ block.settings.button_label | default: 'Add to cart' }}</a>
           {%- else -%}
             <button class="btn btn-ghost btn-sm" type="button">{{ block.settings.button_label | default: 'Add to cart' }}</button>
@@ -90,7 +96,8 @@
         { "type": "text", "id": "compare_at", "label": "Compare-at price", "default": "₹299" },
         { "type": "text", "id": "save", "label": "Save badge", "default": "33% off" },
         { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" },
-        { "type": "url", "id": "button_link", "label": "Button link (blank = button)" }
+        { "type": "product", "id": "product", "label": "Linked product (enables real add-to-cart)" },
+        { "type": "url", "id": "button_link", "label": "Button link (used only if no product)" }
       ]
     }
   ],

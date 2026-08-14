@@ -805,3 +805,7 @@ footer{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(214,241,221,
 .rbar .tr i{background:#b8701c}
 .stickybuy{background:rgba(255,255,255,.88);border-top:1px solid rgba(75,58,143,.14)}
 .stickybuy .sp span s{color:rgba(36,26,61,.42)}
+
+/* ---------- SHOPIFY INTEGRATION ---------- */
+/* product add-to-cart form must not break the card/combo/tier flex layout */
+.card .card-atc,.combo .card-atc,.tier .card-atc{display:contents}

@@ -1,0 +1,45 @@
+{%- comment -%}
+  Scrolling announcement ticker. Messages are duplicated once in markup so the
+  CSS marquee (translateX -50%) loops seamlessly. Each message = one block.
+{%- endcomment -%}
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    {%- for i in (1..2) -%}
+      {%- for block in section.blocks -%}
+        <span>{{ block.settings.lead }} <b>{{ block.settings.emphasis }}</b></span>
+      {%- else -%}
+        <span>Free shipping <b>on every bundle across India</b></span>
+        <span>100% plant-based <b>and non-toxic</b></span>
+        <span>Loved by <b>30,000+ happy homes</b></span>
+        <span>Buy 3 <b>at flat &#8377;499</b></span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement ticker",
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "lead", "label": "Lead text", "default": "Free shipping" },
+        { "type": "text", "id": "emphasis", "label": "Emphasised text", "default": "on every bundle across India" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement ticker",
+      "blocks": [
+        { "type": "message", "settings": { "lead": "Free shipping", "emphasis": "on every bundle across India" } },
+        { "type": "message", "settings": { "lead": "100% plant-based", "emphasis": "and non-toxic" } },
+        { "type": "message", "settings": { "lead": "Loved by", "emphasis": "30,000+ happy homes" } },
+        { "type": "message", "settings": { "lead": "Buy 3", "emphasis": "at flat ₹499" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

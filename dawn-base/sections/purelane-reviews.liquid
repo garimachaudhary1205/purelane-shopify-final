@@ -1,0 +1,73 @@
+{%- comment -%}
+  ============================================================
+  PURELANE CUSTOMER REVIEWS  (#reviews)
+  Aggregate rating header + auto-scrolling review marquee.
+  Each review is a block; the track is duplicated once in markup
+  so the CSS marquee (translateX -50%) loops seamlessly.
+  Pauses on hover/focus. Reduced-motion safe (CSS handles it).
+  ============================================================
+{%- endcomment -%}
+<section class="sec revband" id="{{ section.settings.anchor | default: 'reviews' }}" data-scene="{{ section.settings.scene | default: 1 }}">
+  <div class="wrap">
+    <div class="revhead rv">
+      {%- if section.settings.kicker != blank -%}<span class="kicker">{{ section.settings.kicker }}</span>{%- endif -%}
+      {%- if section.settings.agg_1 != blank -%}<span class="agg"><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>{{ section.settings.agg_rating }}</b> {{ section.settings.agg_1 }}</span>{%- endif -%}
+      {%- if section.settings.agg_2_lead != blank -%}<span class="agg">{{ section.settings.agg_2_lead }} <b>{{ section.settings.agg_2_bold }}</b> {{ section.settings.agg_2_tail }}</span>{%- endif -%}
+    </div>
+  </div>
+  <div class="revrail rv" aria-label="Customer reviews">
+    <div class="revtrack">
+      {%- for pass in (1..2) -%}
+        {%- for block in section.blocks -%}
+          <article class="glass-2 rcard"{% if pass == 1 %} {{ block.shopify_attributes }}{% endif %}>
+            <div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <h5>{{ block.settings.title }}</h5>
+            <p>{{ block.settings.body }}</p>
+            <div class="who">{% render 'purelane-icon', name: 'check' %}<b>{{ block.settings.author }}</b><span>&middot; {{ block.settings.product }}</span></div>
+          </article>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "That's what they said" },
+    { "type": "text", "id": "agg_rating", "label": "Aggregate rating", "default": "4.8" },
+    { "type": "text", "id": "agg_1", "label": "Rating caption", "default": "from 8,000+ reviews" },
+    { "type": "text", "id": "agg_2_lead", "label": "Second stat — lead", "default": "Loved by" },
+    { "type": "text", "id": "agg_2_bold", "label": "Second stat — bold", "default": "12 lakh+" },
+    { "type": "text", "id": "agg_2_tail", "label": "Second stat — tail", "default": "homes" },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "reviews" },
+    { "type": "range", "id": "scene", "label": "Scene depth", "min": 1, "max": 4, "step": 1, "default": 1 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Headline", "default": "Works like a charm" },
+        { "type": "textarea", "id": "body", "label": "Review", "default": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Anita" },
+        { "type": "text", "id": "product", "label": "Product", "default": "Laundry detergent" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer reviews",
+      "blocks": [
+        { "type": "review", "settings": { "title": "Works like a charm", "body": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.", "author": "Anita", "product": "Laundry detergent" } },
+        { "type": "review", "settings": { "title": "Best dishwash ever", "body": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.", "author": "Priya", "product": "Dishwash gel" } },
+        { "type": "review", "settings": { "title": "Great product, great packaging", "body": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.", "author": "Sunita", "product": "Liquid handwash" } },
+        { "type": "review", "settings": { "title": "Dog friendly", "body": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.", "author": "Rohit S.", "product": "Floor cleaner" } },
+        { "type": "review", "settings": { "title": "Sparkling taps again", "body": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.", "author": "Verified buyer", "product": "Tap cleaner" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -24,8 +24,10 @@
           <span class="tag">{{ block.settings.tag }}</span>
           <div class="tierpix{% if pc >= 5 %} five{% endif %}" aria-hidden="true">
             {%- for i in (1..pc) -%}
-              {%- assign art = block.settings['pix' | append: i] -%}
-              {%- assign alt = block.settings['pix' | append: i | append: '_alt'] -%}
+              {%- assign pixk = 'pix' | append: i -%}
+              {%- assign pixaltk = pixk | append: '_alt' -%}
+              {%- assign art = block.settings[pixk] -%}
+              {%- assign alt = block.settings[pixaltk] -%}
               <span class="pimg {{ art }}" role="img" aria-label="{{ alt | escape }}"></span>
             {%- endfor -%}
           </div>

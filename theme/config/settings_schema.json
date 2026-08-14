@@ -1,0 +1,17 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Purelane (Dawn-based)",
+    "theme_version": "1.0.0",
+    "theme_author": "Troopod assignment",
+    "theme_documentation_url": "https://shopify.dev",
+    "theme_support_url": "https://shopify.dev"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "color", "id": "theme_color", "label": "Browser theme colour", "default": "#eee7fb" }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+# generated preview artifact (built by the LiquidJS harness)
+preview.html
+
+# fetched assignment page (kept locally, not part of the deliverable)
+assignment.html
+
+# os / editor
+.DS_Store
+*.swp
+
+# node
+node_modules/

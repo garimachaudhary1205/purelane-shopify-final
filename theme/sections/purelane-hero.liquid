@@ -1,0 +1,203 @@
+{%- comment -%}
+  ============================================================
+  PURELANE HERO
+  Full-viewport hero with cinematic background (rendered in layout),
+  a badge rail, headline/lede/CTAs, and an auto-rotating product
+  stage (1 -> 2 -> 3 products) driven by purelane.js.
+
+  Everything is merchant-editable:
+    - headline (3 lines + accent toggle), lede, two CTAs   -> section settings
+    - promise badges (rail + mobile strip)                 -> "badge" blocks
+    - product stage slides (with price tag)                -> "slide" blocks
+  ============================================================
+{%- endcomment -%}
+
+{%- assign badges = section.blocks | where: 'type', 'badge' -%}
+{%- assign slides = section.blocks | where: 'type', 'slide' -%}
+
+<section class="hero" data-scene="{{ section.settings.scene | default: 1 }}" id="top">
+  <div class="hero-grid">
+
+    {%- comment -%} Desktop vertical promise rail {%- endcomment -%}
+    {%- if badges.size > 0 -%}
+      <div class="badges glass-2" aria-label="Product promises">
+        {%- for block in badges -%}
+          <div class="badge" {{ block.shopify_attributes }}>
+            <span class="bi">{% render 'purelane-icon', name: block.settings.icon %}</span>
+            <span>{{ block.settings.label }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="hero-copy">
+      <h1 class="d1 rv in">
+        {{ section.settings.heading_line_1 }}<br>
+        {{ section.settings.heading_line_2 }}<br>
+        {%- if section.settings.accent_last_line -%}
+          <span class="lime">{{ section.settings.heading_line_3 }}</span>
+        {%- else -%}
+          {{ section.settings.heading_line_3 }}
+        {%- endif -%}
+      </h1>
+
+      <div class="rule rv rv-d1">
+        <i></i>
+        {% render 'purelane-icon', name: 'leaf' %}
+        <i></i>
+      </div>
+
+      <p class="lede rv rv-d2">{{ section.settings.lede }}</p>
+
+      <div class="hero-cta rv rv-d3">
+        {%- if section.settings.cta_primary_label != blank -%}
+          <a class="btn btn-primary" href="{{ section.settings.cta_primary_link | default: '#shop' }}">{{ section.settings.cta_primary_label }}
+            {% render 'purelane-icon', name: 'arrow' %}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.cta_secondary_label != blank -%}
+          <a class="btn btn-ghost" href="{{ section.settings.cta_secondary_link | default: '#how' }}">{{ section.settings.cta_secondary_label }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Mobile promise strip — same badges, condensed {%- endcomment -%}
+      {%- if badges.size > 0 -%}
+        <div class="badgestrip rv rv-d4">
+          {%- for block in badges -%}
+            <div class="glass-2" {{ block.shopify_attributes }}>
+              {% render 'purelane-icon', name: block.settings.icon %}
+              {{ block.settings.label_short | default: block.settings.label }}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Auto-rotating product stage {%- endcomment -%}
+    {%- if slides.size > 0 -%}
+      <div class="hero-prod" id="heroProd">
+        <div class="hstage" id="hstage">
+          {%- for block in slides -%}
+            {%- assign n = block.settings.product_count | default: 1 -%}
+            <div class="hslide hs{{ n }}{% if forloop.first %} on{% endif %}" data-n="{{ n }}" {{ block.shopify_attributes }}>
+              <span class="hp {{ block.settings.image_a }} a d1" role="img" aria-label="{{ block.settings.image_a_alt | escape }}"></span>
+              {%- if n >= 2 -%}
+                <span class="hp {{ block.settings.image_b }} b d2" role="img" aria-label="{{ block.settings.image_b_alt | escape }}"></span>
+              {%- endif -%}
+              {%- if n >= 3 -%}
+                <span class="hp {{ block.settings.image_c }} c d3" role="img" aria-label="{{ block.settings.image_c_alt | escape }}"></span>
+              {%- endif -%}
+              <div class="glass-2 ptag">
+                <span class="lbl">{{ block.settings.price_label }}</span>
+                <span class="val"><strong>{{ block.settings.price }}</strong>{% if block.settings.compare_at != blank %}<s>{{ block.settings.compare_at }}</s>{% endif %}</span>
+                {%- if block.settings.cut != blank -%}<span class="cut">{{ block.settings.cut }}</span>{%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="hdots" id="hdots">
+          {%- for block in slides -%}
+            <button type="button" class="{% if forloop.first %}on{% endif %}" aria-label="Show {{ block.settings.product_count | default: 1 }} product{% if block.settings.product_count != 1 %}s{% endif %}"></button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Headline" },
+    { "type": "text", "id": "heading_line_1", "label": "Line 1", "default": "Clean" },
+    { "type": "text", "id": "heading_line_2", "label": "Line 2", "default": "That" },
+    { "type": "text", "id": "heading_line_3", "label": "Line 3", "default": "Lasts" },
+    { "type": "checkbox", "id": "accent_last_line", "label": "Accent the last line", "default": true },
+    { "type": "textarea", "id": "lede", "label": "Intro text", "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it." },
+    { "type": "header", "content": "Call to action" },
+    { "type": "text", "id": "cta_primary_label", "label": "Primary button label", "default": "Shop now" },
+    { "type": "url", "id": "cta_primary_link", "label": "Primary button link" },
+    { "type": "text", "id": "cta_secondary_label", "label": "Secondary button label", "default": "How it works" },
+    { "type": "url", "id": "cta_secondary_link", "label": "Secondary button link" },
+    { "type": "header", "content": "Background" },
+    { "type": "range", "id": "scene", "label": "Scene depth", "min": 1, "max": 4, "step": 1, "default": 1, "info": "Controls which background gradient this section triggers." }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Promise badge",
+      "limit": 3,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "leaf",
+          "options": [
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "nochem", "label": "No chemicals" },
+            { "value": "check", "label": "Check" }
+          ] },
+        { "type": "text", "id": "label", "label": "Label", "info": "Use <br> to force a line break.", "default": "Plant<br>powered" },
+        { "type": "text", "id": "label_short", "label": "Mobile label (optional)", "default": "Plant powered" }
+      ]
+    },
+    {
+      "type": "slide",
+      "name": "Product slide",
+      "limit": 5,
+      "settings": [
+        { "type": "range", "id": "product_count", "label": "Products shown", "min": 1, "max": 3, "step": 1, "default": 1 },
+        { "type": "select", "id": "image_a", "label": "Product 1 art", "default": "p-kbtl",
+          "options": [
+            { "value": "p-kbtl", "label": "Kitchen bottle (tall)" },
+            { "value": "p-tbtl", "label": "Tap bottle (tall)" },
+            { "value": "p-mbtl", "label": "Metal/brass bottle (tall)" },
+            { "value": "p-kitchen", "label": "Kitchen cleaner" },
+            { "value": "p-tap", "label": "Tap cleaner" },
+            { "value": "p-laundry", "label": "Laundry" },
+            { "value": "p-toilet", "label": "Toilet cleaner" },
+            { "value": "p-floor", "label": "Floor cleaner" },
+            { "value": "p-dish", "label": "Dishwash" },
+            { "value": "p-handwash", "label": "Handwash" },
+            { "value": "p-wm", "label": "Metal polish" },
+            { "value": "p-metal", "label": "Metal cleaner" }
+          ] },
+        { "type": "text", "id": "image_a_alt", "label": "Product 1 alt text", "default": "Purelane foaming kitchen cleaner spray bottle" },
+        { "type": "select", "id": "image_b", "label": "Product 2 art (if 2+)", "default": "p-tbtl",
+          "options": [
+            { "value": "p-kbtl", "label": "Kitchen bottle (tall)" },
+            { "value": "p-tbtl", "label": "Tap bottle (tall)" },
+            { "value": "p-mbtl", "label": "Metal/brass bottle (tall)" }
+          ] },
+        { "type": "text", "id": "image_b_alt", "label": "Product 2 alt text", "default": "Purelane tap cleaner spray bottle" },
+        { "type": "select", "id": "image_c", "label": "Product 3 art (if 3)", "default": "p-mbtl",
+          "options": [
+            { "value": "p-kbtl", "label": "Kitchen bottle (tall)" },
+            { "value": "p-tbtl", "label": "Tap bottle (tall)" },
+            { "value": "p-mbtl", "label": "Metal/brass bottle (tall)" }
+          ] },
+        { "type": "text", "id": "image_c_alt", "label": "Product 3 alt text", "default": "Purelane brass cleaner pump bottle" },
+        { "type": "header", "content": "Price tag" },
+        { "type": "text", "id": "price_label", "label": "Label", "default": "Single bottle" },
+        { "type": "text", "id": "price", "label": "Price", "default": "₹200" },
+        { "type": "text", "id": "compare_at", "label": "Compare-at price", "default": "₹299" },
+        { "type": "text", "id": "cut", "label": "Discount pill", "default": "33% off" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "leaf", "label": "Plant<br>powered", "label_short": "Plant powered" } },
+        { "type": "badge", "settings": { "icon": "shield", "label": "Safe for<br>kids & pets", "label_short": "Kids & pet safe" } },
+        { "type": "badge", "settings": { "icon": "nochem", "label": "Zero harsh<br>chemicals", "label_short": "Zero harsh chem" } },
+        { "type": "slide", "settings": { "product_count": 1, "image_a": "p-kbtl", "price_label": "Single bottle", "price": "₹200", "compare_at": "₹299", "cut": "33% off" } },
+        { "type": "slide", "settings": { "product_count": 2, "image_a": "p-tbtl", "image_b": "p-kbtl", "price_label": "Any 2 products", "price": "₹349", "compare_at": "₹598", "cut": "Save ₹249" } },
+        { "type": "slide", "settings": { "product_count": 3, "image_a": "p-tbtl", "image_b": "p-mbtl", "image_c": "p-kbtl", "price_label": "Any 3 products", "price": "₹499", "compare_at": "₹897", "cut": "Save ₹398" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

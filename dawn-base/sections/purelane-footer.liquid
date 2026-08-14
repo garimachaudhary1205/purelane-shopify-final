@@ -1,0 +1,77 @@
+{%- comment -%}
+  PURELANE FOOTER
+  Brand column (section settings) + link columns (blocks) + bottom bar.
+  Each column block holds a heading, up to 6 links, and an optional note.
+{%- endcomment -%}
+<footer data-scene="{{ section.settings.scene | default: 4 }}">
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol">
+        <a class="brand" href="{{ routes.root_url }}" style="margin-bottom:16px">
+          <span class="mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#b8701c"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/><path d="M12 21v-6"/></svg>
+          </span>
+          <span class="txt"><span class="n1">{{ section.settings.brand_name | default: 'Purelane' }}</span><span class="n2">{{ section.settings.tagline | default: 'Clean, simply' }}</span></span>
+        </a>
+        <p style="max-width:30ch">{{ section.settings.blurb }}</p>
+      </div>
+      {%- for block in section.blocks -%}
+        <div class="fcol" {{ block.shopify_attributes }}>
+          <h5>{{ block.settings.heading }}</h5>
+          {%- for n in (1..6) -%}
+            {%- assign lk = 'link' | append: n -%}
+            {%- assign uk = 'url' | append: n -%}
+            {%- assign label = block.settings[lk] -%}
+            {%- if label != blank -%}<a href="{{ block.settings[uk] | default: '#' }}">{{ label }}</a>{%- endif -%}
+          {%- endfor -%}
+          {%- if block.settings.note != blank -%}<p style="font-size:12px;color:rgba(236,230,247,.5)">{{ block.settings.note }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="fbot">
+      <span>{{ section.settings.copyright }}</span>
+      <span>{{ section.settings.legal_links }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "footer",
+  "settings": [
+    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Purelane" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Clean, simply" },
+    { "type": "textarea", "id": "blurb", "label": "Blurb", "default": "Effective cleaning, powered by nature. Made for Indian homes since day one." },
+    { "type": "text", "id": "copyright", "label": "Copyright", "default": "© 2026 Purelane Eco Products Private Limited" },
+    { "type": "text", "id": "legal_links", "label": "Legal links text", "default": "Privacy · Terms · Refunds · Contact" },
+    { "type": "range", "id": "scene", "label": "Scene depth", "min": 1, "max": 4, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "text", "id": "link1", "label": "Link 1 label" }, { "type": "url", "id": "url1", "label": "Link 1 url" },
+        { "type": "text", "id": "link2", "label": "Link 2 label" }, { "type": "url", "id": "url2", "label": "Link 2 url" },
+        { "type": "text", "id": "link3", "label": "Link 3 label" }, { "type": "url", "id": "url3", "label": "Link 3 url" },
+        { "type": "text", "id": "link4", "label": "Link 4 label" }, { "type": "url", "id": "url4", "label": "Link 4 url" },
+        { "type": "text", "id": "link5", "label": "Link 5 label" }, { "type": "url", "id": "url5", "label": "Link 5 url" },
+        { "type": "text", "id": "link6", "label": "Link 6 label" }, { "type": "url", "id": "url6", "label": "Link 6 url" },
+        { "type": "text", "id": "note", "label": "Note (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        { "type": "column", "settings": { "heading": "Shop", "link1": "Bestsellers", "link2": "Kitchen", "link3": "Laundry", "link4": "Home", "link5": "Skin", "link6": "Starter kits" } },
+        { "type": "column", "settings": { "heading": "About", "link1": "How it works", "link2": "Sustainability", "link3": "FAQs", "link4": "Reviews" } },
+        { "type": "column", "settings": { "heading": "Get in touch", "link1": "hello@purelane.com", "url1": "mailto:hello@purelane.com", "link2": "+91 9930 123 234", "url2": "tel:+919930123234", "note": "Purelane Eco Products Pvt Ltd" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

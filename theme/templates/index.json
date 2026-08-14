@@ -1,22 +1,1023 @@
 {
   "sections": {
-    "ticker": { "type": "purelane-ticker" },
+    "ticker": {
+      "type": "purelane-ticker",
+      "blocks": {
+        "message-0": {
+          "type": "message",
+          "settings": {
+            "lead": "Free shipping",
+            "emphasis": "on every bundle across India"
+          }
+        },
+        "message-1": {
+          "type": "message",
+          "settings": {
+            "lead": "100% plant-based",
+            "emphasis": "and non-toxic"
+          }
+        },
+        "message-2": {
+          "type": "message",
+          "settings": {
+            "lead": "Loved by",
+            "emphasis": "30,000+ happy homes"
+          }
+        },
+        "message-3": {
+          "type": "message",
+          "settings": {
+            "lead": "Buy 3",
+            "emphasis": "at flat ₹499"
+          }
+        }
+      },
+      "block_order": [
+        "message-0",
+        "message-1",
+        "message-2",
+        "message-3"
+      ]
+    },
     "header": {
       "type": "purelane-header",
       "blocks": {
-        "r1": { "type": "rail_dot", "settings": { "anchor": "#top", "label": "Hero" } },
-        "r2": { "type": "rail_dot", "settings": { "anchor": "#reviews", "label": "Reviews" } },
-        "r3": { "type": "rail_dot", "settings": { "anchor": "#combos", "label": "Combos" } },
-        "r4": { "type": "rail_dot", "settings": { "anchor": "#bundles", "label": "Bundles" } },
-        "r5": { "type": "rail_dot", "settings": { "anchor": "#shop", "label": "Shop" } }
+        "r1": {
+          "type": "rail_dot",
+          "settings": {
+            "anchor": "#top",
+            "label": "Hero"
+          }
+        },
+        "r2": {
+          "type": "rail_dot",
+          "settings": {
+            "anchor": "#reviews",
+            "label": "Reviews"
+          }
+        },
+        "r3": {
+          "type": "rail_dot",
+          "settings": {
+            "anchor": "#combos",
+            "label": "Combos"
+          }
+        },
+        "r4": {
+          "type": "rail_dot",
+          "settings": {
+            "anchor": "#bundles",
+            "label": "Bundles"
+          }
+        },
+        "r5": {
+          "type": "rail_dot",
+          "settings": {
+            "anchor": "#shop",
+            "label": "Shop"
+          }
+        }
       },
-      "block_order": ["r1", "r2", "r3", "r4", "r5"]
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ]
     },
-    "hero": { "type": "purelane-hero" },
-    "reviews": { "type": "purelane-reviews" },
-    "combos": { "type": "purelane-combos" },
-    "bundles": { "type": "purelane-bundles" },
-    "product-grid": { "type": "purelane-product-grid" }
+    "hero": {
+      "type": "purelane-hero",
+      "blocks": {
+        "badge-0": {
+          "type": "badge",
+          "settings": {
+            "icon": "leaf",
+            "label": "Plant<br>powered",
+            "label_short": "Plant powered"
+          }
+        },
+        "badge-1": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "label": "Safe for<br>kids & pets",
+            "label_short": "Kids & pet safe"
+          }
+        },
+        "badge-2": {
+          "type": "badge",
+          "settings": {
+            "icon": "nochem",
+            "label": "Zero harsh<br>chemicals",
+            "label_short": "Zero harsh chem"
+          }
+        },
+        "slide-3": {
+          "type": "slide",
+          "settings": {
+            "product_count": 1,
+            "image_a": "p-kbtl",
+            "price_label": "Single bottle",
+            "price": "₹200",
+            "compare_at": "₹299",
+            "cut": "33% off"
+          }
+        },
+        "slide-4": {
+          "type": "slide",
+          "settings": {
+            "product_count": 2,
+            "image_a": "p-tbtl",
+            "image_b": "p-kbtl",
+            "price_label": "Any 2 products",
+            "price": "₹349",
+            "compare_at": "₹598",
+            "cut": "Save ₹249"
+          }
+        },
+        "slide-5": {
+          "type": "slide",
+          "settings": {
+            "product_count": 3,
+            "image_a": "p-tbtl",
+            "image_b": "p-mbtl",
+            "image_c": "p-kbtl",
+            "price_label": "Any 3 products",
+            "price": "₹499",
+            "compare_at": "₹897",
+            "cut": "Save ₹398"
+          }
+        }
+      },
+      "block_order": [
+        "badge-0",
+        "badge-1",
+        "badge-2",
+        "slide-3",
+        "slide-4",
+        "slide-5"
+      ]
+    },
+    "reviews": {
+      "type": "purelane-reviews",
+      "blocks": {
+        "review-0": {
+          "type": "review",
+          "settings": {
+            "title": "Works like a charm",
+            "body": "Finally an eco option that cleans as well as the chemical detergent I used for years, and it smells better.",
+            "author": "Anita",
+            "product": "Laundry detergent"
+          }
+        },
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "title": "Best dishwash ever",
+            "body": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.",
+            "author": "Priya",
+            "product": "Dishwash gel"
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "title": "Great product, great packaging",
+            "body": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "author": "Sunita",
+            "product": "Liquid handwash"
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "title": "Dog friendly",
+            "body": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "author": "Rohit S.",
+            "product": "Floor cleaner"
+          }
+        },
+        "review-4": {
+          "type": "review",
+          "settings": {
+            "title": "Sparkling taps again",
+            "body": "Hard water had ruined our bathroom fittings. Two sprays and the scale wipes straight off, no scrubbing.",
+            "author": "Verified buyer",
+            "product": "Tap cleaner"
+          }
+        }
+      },
+      "block_order": [
+        "review-0",
+        "review-1",
+        "review-2",
+        "review-3",
+        "review-4"
+      ]
+    },
+    "ingredients": {
+      "type": "purelane-ingredients",
+      "blocks": {
+        "ingredient-0": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "coconut",
+            "name": "Coconut",
+            "note": "Plant-derived cleansers that lift grease"
+          }
+        },
+        "ingredient-1": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "orange",
+            "name": "Orange peel",
+            "note": "Natural degreaser and fresh citrus lift"
+          }
+        },
+        "ingredient-2": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "soapnut",
+            "name": "Soap nut",
+            "note": "A traditional plant foaming agent"
+          }
+        },
+        "ingredient-3": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "neem",
+            "name": "Neem",
+            "note": "Time-tested antibacterial from the tree"
+          }
+        },
+        "ingredient-4": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "lemongrass",
+            "name": "Lemongrass",
+            "note": "Clean fragrance with nothing synthetic"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient-0",
+        "ingredient-1",
+        "ingredient-2",
+        "ingredient-3",
+        "ingredient-4"
+      ]
+    },
+    "how": {
+      "type": "purelane-pillars",
+      "blocks": {
+        "pillar-0": {
+          "type": "pillar",
+          "settings": {
+            "icon": "bubbles",
+            "title": "Less scrubbing",
+            "body": "A foaming formulation. The foam clings to grease and lifts it, so you wipe instead of scrub."
+          }
+        },
+        "pillar-1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "title": "Clean ingredients",
+            "body": "No sulphates, no chlorine, no synthetic fragrance. Nothing on the label you would not want near your food."
+          }
+        },
+        "pillar-2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "heart",
+            "title": "Safe around everyone",
+            "body": "Gentle on hands, safe around kids and pets, and it leaves no toxic residue on the surfaces you touch every day."
+          }
+        }
+      },
+      "block_order": [
+        "pillar-0",
+        "pillar-1",
+        "pillar-2"
+      ]
+    },
+    "proof": {
+      "type": "purelane-proof",
+      "blocks": {
+        "rotator_item-0": {
+          "type": "rotator_item",
+          "settings": {
+            "art": "p-kitchen",
+            "name": "Kitchen cleaner",
+            "note": "Foam lifts grease, no scrubbing"
+          }
+        },
+        "rotator_item-1": {
+          "type": "rotator_item",
+          "settings": {
+            "art": "p-tap",
+            "name": "Tap & limescale",
+            "note": "Melts hard water stains"
+          }
+        },
+        "rotator_item-2": {
+          "type": "rotator_item",
+          "settings": {
+            "art": "p-laundry",
+            "name": "Laundry detergent",
+            "note": "Tough on odour, soft on fabric"
+          }
+        },
+        "rotator_item-3": {
+          "type": "rotator_item",
+          "settings": {
+            "art": "p-toilet",
+            "name": "Toilet cleaner",
+            "note": "Kills 99.9% of germs"
+          }
+        },
+        "rotator_item-4": {
+          "type": "rotator_item",
+          "settings": {
+            "art": "p-floor",
+            "name": "Floor cleaner",
+            "note": "Neem powered, pet safe"
+          }
+        },
+        "rotator_item-5": {
+          "type": "rotator_item",
+          "settings": {
+            "art": "p-dish",
+            "name": "Dishwash gel",
+            "note": "Cuts grease, kind to hands"
+          }
+        },
+        "stat-6": {
+          "type": "stat",
+          "settings": {
+            "value": "99.9%",
+            "label": "Germ kill",
+            "note": "Tested against germs and bacteria"
+          }
+        },
+        "stat-7": {
+          "type": "stat",
+          "settings": {
+            "value": "0%",
+            "label": "Sulphates",
+            "note": "No SLS, chlorine or parabens"
+          }
+        },
+        "stat-8": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "Plant based",
+            "note": "Cleansers derived from plants"
+          }
+        },
+        "stat-9": {
+          "type": "stat",
+          "settings": {
+            "value": "4.8",
+            "label": "Rated",
+            "note": "Across 8,000+ verified reviews"
+          }
+        }
+      },
+      "block_order": [
+        "rotator_item-0",
+        "rotator_item-1",
+        "rotator_item-2",
+        "rotator_item-3",
+        "rotator_item-4",
+        "rotator_item-5",
+        "stat-6",
+        "stat-7",
+        "stat-8",
+        "stat-9"
+      ]
+    },
+    "combos": {
+      "type": "purelane-combos",
+      "blocks": {
+        "combo-0": {
+          "type": "combo",
+          "settings": {
+            "save_pill": "You save ₹398",
+            "flag": "Most popular",
+            "item_count": 3,
+            "item1_art": "p-kitchen",
+            "item1_caption": "Cuts grease instantly",
+            "item1_alt": "Purelane foaming kitchen cleaner",
+            "item2_art": "p-dish",
+            "item2_caption": "Squeaky clean dishes",
+            "item2_alt": "Purelane organic dishwash liquid gel",
+            "item3_art": "p-tap",
+            "item3_caption": "Melts hard water stains",
+            "item3_alt": "Purelane tap cleaner and limescale remover",
+            "title": "Kitchen essentials",
+            "count_label": "3 products",
+            "inclusions": "Includes: Foaming Kitchen Cleaner, Dishwash Gel & Tap Cleaner. Everything for a sparkling kitchen, no need to pick separately.",
+            "price": "₹499",
+            "compare_at": "₹897",
+            "save_badge": "Save ₹398",
+            "fine": "Inclusive of all taxes · COD available"
+          }
+        },
+        "combo-1": {
+          "type": "combo",
+          "settings": {
+            "save_pill": "You save ₹448",
+            "item_count": 3,
+            "item1_art": "p-laundry",
+            "item1_caption": "Removes tough stains & odour",
+            "item1_alt": "Purelane non-toxic laundry detergent",
+            "item2_art": "tile",
+            "item2_caption": "Softens & freshens every wash",
+            "item3_art": "p-wm",
+            "item3_caption": "Deep-cleans your machine",
+            "item3_alt": "Purelane washing machine cleaner and descaler tablets",
+            "title": "Laundry care bundle",
+            "count_label": "3 products",
+            "inclusions": "Includes: Laundry Detergent, Fabric Conditioner & Machine Cleaner Powder. Softer, fresher wash, all in one box.",
+            "price": "₹499",
+            "compare_at": "₹947",
+            "save_badge": "Save ₹448",
+            "fine": "Inclusive of all taxes · COD available"
+          }
+        },
+        "combo-2": {
+          "type": "combo",
+          "settings": {
+            "highlight": true,
+            "save_pill": "Biggest saving",
+            "flag": "Best value",
+            "item_count": 3,
+            "item1_art": "p-kitchen",
+            "item1_caption": "Cuts grease instantly",
+            "item1_alt": "Purelane foaming kitchen cleaner",
+            "item2_art": "p-floor",
+            "item2_caption": "Kills 99.9% germs",
+            "item2_alt": "Purelane natural herbal floor cleaner",
+            "item3_art": "p-handwash",
+            "item3_caption": "Gentle hydration for hands",
+            "item3_alt": "Purelane gentle hydrating liquid handwash",
+            "title": "Complete home bundle",
+            "count_label": "5 products",
+            "inclusions": "Includes: Kitchen Cleaner, Laundry Detergent, Floor Cleaner, Toilet Cleaner & Handwash. Our biggest saving box.",
+            "price": "₹799",
+            "compare_at": "₹1,495",
+            "save_badge": "Save ₹696",
+            "fine": "Inclusive of all taxes · COD available"
+          }
+        },
+        "combo-3": {
+          "type": "combo",
+          "settings": {
+            "save_pill": "You save ₹398",
+            "item_count": 3,
+            "item1_art": "p-toilet",
+            "item1_caption": "Kills 99.9% germs",
+            "item1_alt": "Purelane non-toxic toilet cleaner",
+            "item2_art": "p-tap",
+            "item2_caption": "Melts hard water stains",
+            "item2_alt": "Purelane tap cleaner and limescale remover",
+            "item3_art": "p-eraser",
+            "item3_caption": "Scrubs away soap scum",
+            "item3_alt": "Purelane magic eraser",
+            "title": "Bathroom deep clean",
+            "count_label": "3 products",
+            "inclusions": "Includes: Toilet Cleaner, Tap Cleaner & Magic Eraser. A complete bathroom refresh in one box.",
+            "price": "₹499",
+            "compare_at": "₹897",
+            "save_badge": "Save ₹398",
+            "fine": "Inclusive of all taxes · COD available"
+          }
+        },
+        "combo-4": {
+          "type": "combo",
+          "settings": {
+            "save_pill": "You save ₹249",
+            "item_count": 2,
+            "item1_art": "p-tap",
+            "item1_caption": "Melts hard water stains",
+            "item1_alt": "Purelane tap cleaner and limescale remover",
+            "item2_art": "p-toilet",
+            "item2_caption": "Fights limescale in the bowl",
+            "item2_alt": "Purelane non-toxic toilet cleaner",
+            "title": "Hard water solution kit",
+            "count_label": "2 products",
+            "inclusions": "Includes: Tap Cleaner & Toilet Cleaner. A quick, focused fix for hard water stains across the home.",
+            "price": "₹349",
+            "compare_at": "₹598",
+            "save_badge": "Save ₹249",
+            "fine": "Inclusive of all taxes · COD available"
+          }
+        }
+      },
+      "block_order": [
+        "combo-0",
+        "combo-1",
+        "combo-2",
+        "combo-3",
+        "combo-4"
+      ]
+    },
+    "bundles": {
+      "type": "purelane-bundles",
+      "blocks": {
+        "tier-0": {
+          "type": "tier",
+          "settings": {
+            "tag": "Starter",
+            "pix_count": 1,
+            "pix1": "p-combo2",
+            "pix1_alt": "Purelane tap cleaner and kitchen cleaner combo pack",
+            "qty": "2",
+            "unit": "Products",
+            "price": "₹349",
+            "compare_at": "₹598",
+            "per_note": "Flat ₹174 per product",
+            "features": "Pick any two products\nFree shipping across India",
+            "button_label": "Build this box"
+          }
+        },
+        "tier-1": {
+          "type": "tier",
+          "settings": {
+            "best": true,
+            "tag": "Most popular",
+            "pix_count": 3,
+            "pix1": "p-kitchen",
+            "pix1_alt": "Purelane foaming kitchen cleaner",
+            "pix2": "p-tap",
+            "pix2_alt": "Purelane tap cleaner and limescale remover",
+            "pix3": "p-dish",
+            "pix3_alt": "Purelane organic dishwash liquid gel",
+            "qty": "3",
+            "unit": "Products",
+            "price": "₹499",
+            "compare_at": "₹897",
+            "per_note": "Flat ₹166 per product",
+            "features": "Pick any three products\nCovers kitchen and laundry\nFree shipping across India",
+            "button_label": "Build this box"
+          }
+        },
+        "tier-2": {
+          "type": "tier",
+          "settings": {
+            "tag": "Whole home",
+            "pix_count": 5,
+            "pix1": "p-kitchen",
+            "pix1_alt": "Purelane foaming kitchen cleaner",
+            "pix2": "p-tap",
+            "pix2_alt": "Purelane tap cleaner and limescale remover",
+            "pix3": "p-floor",
+            "pix3_alt": "Purelane natural herbal floor cleaner",
+            "pix4": "p-toilet",
+            "pix4_alt": "Purelane non-toxic toilet cleaner",
+            "pix5": "p-laundry",
+            "pix5_alt": "Purelane non-toxic laundry detergent",
+            "qty": "5",
+            "unit": "Products",
+            "price": "₹799",
+            "compare_at": "₹1495",
+            "per_note": "Flat ₹160 per product",
+            "features": "Pick any five products\nEvery room in one order\nFree shipping across India",
+            "button_label": "Build this box"
+          }
+        }
+      },
+      "block_order": [
+        "tier-0",
+        "tier-1",
+        "tier-2"
+      ]
+    },
+    "product-grid": {
+      "type": "purelane-product-grid",
+      "blocks": {
+        "card-0": {
+          "type": "card",
+          "settings": {
+            "pill": "Best seller",
+            "art_type": "pimg",
+            "pimg_art": "p-tap",
+            "pimg_alt": "Tap cleaner and limescale remover spray with carton",
+            "title": "Tap cleaner & limescale remover",
+            "rating_stars": "★ 4.8",
+            "reviews_count": "237",
+            "price": "₹200",
+            "compare_at": "₹299",
+            "save": "33% off"
+          }
+        },
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "pill": "Best seller",
+            "art_type": "pimg",
+            "pimg_art": "p-kitchen",
+            "pimg_alt": "Foaming kitchen cleaner spray with carton",
+            "title": "Kitchen cleaner, foaming",
+            "rating_stars": "★ 4.8",
+            "reviews_count": "254",
+            "price": "₹200",
+            "compare_at": "₹299",
+            "save": "33% off"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "pill": "Top rated",
+            "art_type": "pimg",
+            "pimg_art": "p-metal",
+            "pimg_alt": "Copper, bronze and brass cleaner pump bottle with carton",
+            "title": "Copper, bronze & brass cleaner",
+            "rating_stars": "★ 4.8",
+            "reviews_count": "231",
+            "price": "₹200",
+            "compare_at": "₹299",
+            "save": "33% off"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "pill": "New",
+            "art_type": "pimg",
+            "pimg_art": "p-wm",
+            "pimg_alt": "Washing machine cleaner and descaler tablets carton",
+            "title": "Washing machine cleaner & descaler",
+            "rating_stars": "★ 4.8",
+            "reviews_count": "183",
+            "price": "₹200",
+            "compare_at": "₹299",
+            "save": "33% off"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "pill": "Best seller",
+            "art_type": "bottle",
+            "bottle_label_1": "TAP CLEANER",
+            "bottle_label_2": "LIMESCALE",
+            "bottle_volume": "500 ML",
+            "title": "Tap cleaner & limescale remover",
+            "rating_stars": "★ 4.8",
+            "reviews_count": "237",
+            "price": "₹200",
+            "compare_at": "₹299",
+            "save": "33% off"
+          }
+        },
+        "card-5": {
+          "type": "card",
+          "settings": {
+            "pill": "Best seller",
+            "art_type": "bottle",
+            "bottle_label_1": "KITCHEN",
+            "bottle_label_2": "CLEANER",
+            "bottle_volume": "500 ML",
+            "title": "Kitchen cleaner, foaming",
+            "rating_stars": "★ 4.8",
+            "reviews_count": "254",
+            "price": "₹200",
+            "compare_at": "₹299",
+            "save": "33% off"
+          }
+        },
+        "card-6": {
+          "type": "card",
+          "settings": {
+            "pill": "Top rated",
+            "art_type": "bottle",
+            "bottle_label_1": "COPPER BRASS",
+            "bottle_label_2": "& BRONZE",
+            "bottle_volume": "300 ML",
+            "title": "Copper, bronze & brass cleaner",
+            "rating_stars": "★ 4.8",
+            "reviews_count": "231",
+            "price": "₹200",
+            "compare_at": "₹299",
+            "save": "33% off"
+          }
+        },
+        "card-7": {
+          "type": "card",
+          "settings": {
+            "pill": "New",
+            "art_type": "bottle",
+            "bottle_label_1": "MACHINE",
+            "bottle_label_2": "DESCALER",
+            "bottle_volume": "200 G",
+            "title": "Washing machine cleaner & descaler",
+            "rating_stars": "★ 4.8",
+            "reviews_count": "183",
+            "price": "₹200",
+            "compare_at": "₹299",
+            "save": "33% off"
+          }
+        }
+      },
+      "block_order": [
+        "card-0",
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5",
+        "card-6",
+        "card-7"
+      ]
+    },
+    "range": {
+      "type": "purelane-range",
+      "blocks": {
+        "product-0": {
+          "type": "product",
+          "settings": {
+            "art": "p-floor",
+            "alt": "Purelane natural herbal floor cleaner"
+          }
+        },
+        "product-1": {
+          "type": "product",
+          "settings": {
+            "art": "p-tap",
+            "alt": "Purelane tap cleaner and limescale remover"
+          }
+        },
+        "product-2": {
+          "type": "product",
+          "settings": {
+            "art": "p-kitchen",
+            "alt": "Purelane foaming kitchen cleaner"
+          }
+        },
+        "product-3": {
+          "type": "product",
+          "settings": {
+            "art": "p-toilet",
+            "alt": "Purelane non-toxic toilet cleaner"
+          }
+        },
+        "product-4": {
+          "type": "product",
+          "settings": {
+            "art": "p-laundry",
+            "alt": "Purelane natural laundry detergent"
+          }
+        },
+        "product-5": {
+          "type": "product",
+          "settings": {
+            "art": "p-dish",
+            "alt": "Purelane organic dishwash liquid gel"
+          }
+        },
+        "product-6": {
+          "type": "product",
+          "settings": {
+            "art": "p-metal",
+            "alt": "Purelane copper, bronze and brass cleaner"
+          }
+        },
+        "product-7": {
+          "type": "product",
+          "settings": {
+            "art": "p-wm",
+            "alt": "Purelane washing machine cleaner and descaler"
+          }
+        },
+        "product-8": {
+          "type": "product",
+          "settings": {
+            "art": "p-handwash",
+            "alt": "Purelane gentle hydrating liquid handwash"
+          }
+        },
+        "product-9": {
+          "type": "product",
+          "settings": {
+            "art": "p-eraser",
+            "alt": "Purelane magic eraser"
+          }
+        }
+      },
+      "block_order": [
+        "product-0",
+        "product-1",
+        "product-2",
+        "product-3",
+        "product-4",
+        "product-5",
+        "product-6",
+        "product-7",
+        "product-8",
+        "product-9"
+      ]
+    },
+    "whybundles": {
+      "type": "purelane-why-bundles",
+      "blocks": {
+        "benefit-0": {
+          "type": "benefit",
+          "settings": {
+            "icon": "save",
+            "title": "Save up to 45%",
+            "note": "Versus buying the same products separately"
+          }
+        },
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "boxcheck",
+            "title": "One flat price",
+            "note": "No calculators, no comparing carts"
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "star",
+            "title": "Curated by experts",
+            "note": "Products picked to work well together"
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping always",
+            "note": "Included on every bundle, all India"
+          }
+        }
+      },
+      "block_order": [
+        "benefit-0",
+        "benefit-1",
+        "benefit-2",
+        "benefit-3"
+      ]
+    },
+    "categories": {
+      "type": "purelane-categories",
+      "blocks": {
+        "category-0": {
+          "type": "category",
+          "settings": {
+            "art": "p-kitchen",
+            "alt": "Purelane foaming kitchen cleaner",
+            "title": "Kitchen bundle",
+            "note": "Grease, dishes & more"
+          }
+        },
+        "category-1": {
+          "type": "category",
+          "settings": {
+            "art": "p-toilet",
+            "alt": "Purelane non-toxic toilet cleaner",
+            "title": "Bathroom bundle",
+            "note": "Deep clean & disinfect"
+          }
+        },
+        "category-2": {
+          "type": "category",
+          "settings": {
+            "art": "p-laundry",
+            "alt": "Purelane non-toxic laundry detergent",
+            "title": "Laundry bundle",
+            "note": "Softer, fresher wash"
+          }
+        },
+        "category-3": {
+          "type": "category",
+          "settings": {
+            "art": "p-tap",
+            "alt": "Purelane tap cleaner and limescale remover",
+            "title": "Hard water bundle",
+            "note": "Melt away limescale"
+          }
+        }
+      },
+      "block_order": [
+        "category-0",
+        "category-1",
+        "category-2",
+        "category-3"
+      ]
+    },
+    "trust": {
+      "type": "purelane-trust",
+      "blocks": {
+        "trust-0": {
+          "type": "trust",
+          "settings": {
+            "icon": "leaf",
+            "label": "Plant derived<br>formulas"
+          }
+        },
+        "trust-1": {
+          "type": "trust",
+          "settings": {
+            "icon": "recycle",
+            "label": "Recyclable<br>packaging"
+          }
+        },
+        "trust-2": {
+          "type": "trust",
+          "settings": {
+            "icon": "heartpin",
+            "label": "Safe for<br>kids & pets"
+          }
+        },
+        "trust-3": {
+          "type": "trust",
+          "settings": {
+            "icon": "globe",
+            "label": "Made in<br>India"
+          }
+        }
+      },
+      "block_order": [
+        "trust-0",
+        "trust-1",
+        "trust-2",
+        "trust-3"
+      ]
+    },
+    "signup": {
+      "type": "purelane-signup"
+    },
+    "footer": {
+      "type": "purelane-footer",
+      "blocks": {
+        "column-0": {
+          "type": "column",
+          "settings": {
+            "heading": "Shop",
+            "link1": "Bestsellers",
+            "link2": "Kitchen",
+            "link3": "Laundry",
+            "link4": "Home",
+            "link5": "Skin",
+            "link6": "Starter kits"
+          }
+        },
+        "column-1": {
+          "type": "column",
+          "settings": {
+            "heading": "About",
+            "link1": "How it works",
+            "link2": "Sustainability",
+            "link3": "FAQs",
+            "link4": "Reviews"
+          }
+        },
+        "column-2": {
+          "type": "column",
+          "settings": {
+            "heading": "Get in touch",
+            "link1": "hello@purelane.com",
+            "url1": "mailto:hello@purelane.com",
+            "link2": "+91 9930 123 234",
+            "url2": "tel:+919930123234",
+            "note": "Purelane Eco Products Pvt Ltd"
+          }
+        }
+      },
+      "block_order": [
+        "column-0",
+        "column-1",
+        "column-2"
+      ]
+    },
+    "sticky": {
+      "type": "purelane-sticky-cta"
+    }
   },
-  "order": ["ticker", "header", "hero", "reviews", "combos", "bundles", "product-grid"]
+  "order": [
+    "ticker",
+    "header",
+    "hero",
+    "reviews",
+    "ingredients",
+    "how",
+    "proof",
+    "combos",
+    "bundles",
+    "product-grid",
+    "range",
+    "whybundles",
+    "categories",
+    "trust",
+    "signup",
+    "footer",
+    "sticky"
+  ]
 }

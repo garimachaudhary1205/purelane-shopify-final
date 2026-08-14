@@ -1,0 +1,70 @@
+{%- comment -%}
+  PURELANE WHY BUNDLES  (#whybundles)
+  4 benefit tiles inside a glass panel. Each benefit: icon (key) + title + note.
+{%- endcomment -%}
+<section class="sec" id="{{ section.settings.anchor | default: 'whybundles' }}" data-scene="{{ section.settings.scene | default: 4 }}">
+  <div class="wrap">
+    <div class="glass sec-pad rv">
+      <div class="panel-head">
+        {%- if section.settings.kicker != blank -%}<span class="kicker">{{ section.settings.kicker }}</span>{%- endif -%}
+        <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+      </div>
+      <div class="wb">
+        {%- for block in section.blocks -%}
+          <div class="wb-i" {{ block.shopify_attributes }}>
+            <span class="ci">
+              {%- case block.settings.icon -%}
+                {%- when 'save' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M16.5 7.2C15.6 6 14 5.4 12 5.4c-2.4 0-4 1.1-4 2.9 0 2 1.7 2.7 4.2 3.3 2.7.6 4.3 1.4 4.3 3.4 0 1.9-1.7 3.1-4.5 3.1-2.2 0-3.8-.7-4.8-2"/></svg>
+                {%- when 'boxcheck' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.4"/><path d="m8.4 12.2 2.4 2.4 4.8-5"/></svg>
+                {%- when 'star' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8Z"/></svg>
+                {%- when 'truck' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 16.4V7.2h10.2v9.2"/><path d="M12.8 10.4h4l3.6 3.2v2.8h-7.6"/><circle cx="6.6" cy="18" r="1.9"/><circle cx="16.6" cy="18" r="1.9"/></svg>
+              {%- endcase -%}
+            </span>
+            <h4>{{ block.settings.title }}</h4>
+            <p>{{ block.settings.note }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why bundles",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "The smarter way to shop" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why bundles beat buying single" },
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "whybundles" },
+    { "type": "range", "id": "scene", "label": "Scene depth", "min": 1, "max": 4, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "save", "options": [
+          { "value": "save", "label": "Savings (₹)" }, { "value": "boxcheck", "label": "Box check" }, { "value": "star", "label": "Star" }, { "value": "truck", "label": "Truck" } ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Save up to 45%" },
+        { "type": "text", "id": "note", "label": "Note", "default": "Versus buying the same products separately" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why bundles",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "save", "title": "Save up to 45%", "note": "Versus buying the same products separately" } },
+        { "type": "benefit", "settings": { "icon": "boxcheck", "title": "One flat price", "note": "No calculators, no comparing carts" } },
+        { "type": "benefit", "settings": { "icon": "star", "title": "Curated by experts", "note": "Products picked to work well together" } },
+        { "type": "benefit", "settings": { "icon": "truck", "title": "Free shipping always", "note": "Included on every bundle, all India" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

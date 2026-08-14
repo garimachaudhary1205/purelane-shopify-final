@@ -41,7 +41,16 @@
               {%- if ff != blank -%}<li>{% render 'purelane-icon', name: 'check' %}{{ ff }}</li>{%- endif -%}
             {%- endfor -%}
           </ul>
-          <a class="btn {% if block.settings.best %}btn-primary{% else %}btn-ghost{% endif %}" href="{{ block.settings.button_link | default: '#shop' }}">{{ block.settings.button_label | default: 'Build this box' }}{% if block.settings.best %} {% render 'purelane-icon', name: 'arrow' %}{% endif %}</a>
+          {%- assign tstyle = 'btn-ghost' -%}{%- if block.settings.best -%}{%- assign tstyle = 'btn-primary' -%}{%- endif -%}
+          {%- if block.settings.product != blank -%}
+            {%- assign tp = block.settings.product -%}
+            {%- form 'product', tp, class: 'card-atc' -%}
+              <input type="hidden" name="id" value="{{ tp.selected_or_first_available_variant.id }}">
+              <button class="btn {{ tstyle }}" type="submit"{% unless tp.available %} disabled{% endunless %}>{% if tp.available %}{{ block.settings.button_label | default: 'Build this box' }}{% else %}Sold out{% endif %}{% if block.settings.best %} {% render 'purelane-icon', name: 'arrow' %}{% endif %}</button>
+            {%- endform -%}
+          {%- else -%}
+            <a class="btn {{ tstyle }}" href="{{ block.settings.button_link | default: '#shop' }}">{{ block.settings.button_label | default: 'Build this box' }}{% if block.settings.best %} {% render 'purelane-icon', name: 'arrow' %}{% endif %}</a>
+          {%- endif -%}
         </article>
       {%- endfor -%}
     </div>
@@ -85,7 +94,8 @@
         { "type": "text", "id": "per_note", "label": "Per-product note", "default": "Flat ₹174 per product" },
         { "type": "textarea", "id": "features", "label": "Features (one per line)", "default": "Pick any two products\nFree shipping across India" },
         { "type": "text", "id": "button_label", "label": "Button label", "default": "Build this box" },
-        { "type": "url", "id": "button_link", "label": "Button link" }
+        { "type": "product", "id": "product", "label": "Linked bundle product (enables add-to-cart)" },
+        { "type": "url", "id": "button_link", "label": "Button link (used only if no product)" }
       ]
     }
   ],

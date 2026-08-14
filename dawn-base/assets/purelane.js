@@ -142,5 +142,12 @@
     }
   }
 
+  /* ---------- pause ambient animation when tab is hidden (saves battery/CPU) ---------- */
+  document.addEventListener('visibilitychange', function () {
+    var els = document.querySelectorAll('#water .wl, .bub span');
+    var state = document.hidden ? 'paused' : 'running';
+    for (var i = 0; i < els.length; i++) els[i].style.animationPlayState = state;
+  });
+
   frame();
 })();

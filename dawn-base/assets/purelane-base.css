@@ -631,7 +631,7 @@ footer{position:relative;z-index:2;margin-top:var(--sec-y);padding:44px 0 30px;b
   --brand-lt:#6b55b8;
   --paper:#241a3d;                        /* body ink */
   --paper-2:rgba(36,26,61,.78);
-  --paper-3:rgba(36,26,61,.56);
+  --paper-3:rgba(36,26,61,.70);
   --accent:#b8701c;                        /* accent, darkened for light ground */
   --accent-2:#c9761d;
   --surface:#17102b;                        /* headings */

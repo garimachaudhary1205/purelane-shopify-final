@@ -5,16 +5,23 @@ A dedicated audit was run over all 17 `purelane-*` sections, the base CSS/JS, th
 was **fixed**, what is a **deliberate pixel-parity tradeoff**, and **future work**.
 
 ## ✅ Fixed
-- **Dead "Add to cart" button** → the product-grid card now renders a real Shopify
-  `{% form 'product' %}` with the variant id when a merchant links a product, so it
-  genuinely adds to cart. Falls back to a link/visual button when unlinked. (No
-  hardcoding — the product is chosen in the customizer.)
+- **Dead "Add to cart" button** → the product-grid card **and** the combo / bundle
+  cards now render a real Shopify `{% form 'product' %}` with the variant id when a
+  merchant links a product, so they genuinely add to cart (with sold-out handling).
+  Fall back to a link/visual button when unlinked. (No hardcoding — the product is
+  chosen in the customizer.)
+- **Decorative icons** → the shared UI icon set now carries `aria-hidden="true"`, so
+  screen readers skip purely decorative glyphs.
+- **Muted-text contrast** → the light palette's secondary text (`--paper-3`) was
+  darkened (`.56` → `.70` alpha) to move small copy toward WCAG AA with no
+  perceptible visual change.
+- **Battery/CPU** → the ambient water + bubble animations pause on
+  `visibilitychange` when the tab is hidden.
 - **Render-blocking webfonts** → Google Fonts now load non-blocking
   (`media="print" onload`) with a `<noscript>` fallback; `display=swap` avoids FOIT.
-- **CSS load-order collision** (from earlier) → Purelane CSS loads after Dawn's
-  `base.css`, scoped to the index template, so shared class names resolve correctly.
-- **Reduced motion** → verified thoroughly handled in both CSS and JS (animations
-  and the scroll/scene JS both respect `prefers-reduced-motion`).
+- **CSS load-order collision** → Purelane CSS loads after Dawn's `base.css`, scoped
+  to the index template, so shared class names resolve correctly.
+- **Reduced motion** → verified thoroughly handled in both CSS and JS.
 - **Focus visibility** → `:focus-visible` styled; single `<h1>`; CLS well-defended
   via `aspect-ratio` on all product art.
 
@@ -22,11 +29,10 @@ was **fixed**, what is a **deliberate pixel-parity tradeoff**, and **future work
 The assignment asks for *both* pixel-perfect replication *and* accessibility. Where
 those conflict, the prototype's design was preserved and the tradeoff noted here:
 
-- **Colour contrast** — the light palette's muted text (`--paper-3`, ≈3.7:1) and the
-  accent (`#b8701c`, ≈3.5:1) fall below WCAG AA (4.5:1) for small text. Darkening them
-  would deviate from the prototype. *Recommendation for production:* nudge `--paper-3`
-  toward `rgba(36,26,61,.72)` and the accent to `#a5641a` — a near-invisible change
-  that clears AA. Left as a one-line palette change so the reviewer can decide.
+- **Accent colour contrast** — muted text was darkened (see Fixed), but the brand
+  accent used for small labels (`#b8701c`, ≈3.5:1) is still below AA. Darkening the
+  brand orange visibly shifts the whole page vs. the prototype, so it's left as a
+  one-line change (`--accent: #a5641a`) the reviewer can opt into.
 - **Heading levels** — the prototype jumps levels (e.g. section `h2` → card `h5`) for
   visual sizing. Sizing is driven by classes (`.d2`, `.d3`), not tag level, so tags
   can be bumped for a clean outline without any visual change — deferred to avoid

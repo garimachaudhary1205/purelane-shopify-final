@@ -48,7 +48,16 @@
             <p class="inc">{{ block.settings.inclusions }}</p>
             <div class="prow"><strong>{{ block.settings.price }}</strong>{% if block.settings.compare_at != blank %}<s>{{ block.settings.compare_at }}</s>{% endif %}{% if block.settings.save_badge != blank %}<em>{{ block.settings.save_badge }}</em>{% endif %}</div>
             {%- if block.settings.fine != blank -%}<div class="fine">{{ block.settings.fine }}</div>{%- endif -%}
-            <a class="btn {% if block.settings.highlight %}btn-primary{% else %}btn-ghost{% endif %}" href="{{ block.settings.button_link | default: '#bundles' }}">{{ block.settings.button_label | default: 'Shop bundle' }} {% render 'purelane-icon', name: 'arrow' %}</a>
+            {%- assign btnstyle = 'btn-ghost' -%}{%- if block.settings.highlight -%}{%- assign btnstyle = 'btn-primary' -%}{%- endif -%}
+            {%- if block.settings.product != blank -%}
+              {%- assign cp = block.settings.product -%}
+              {%- form 'product', cp, class: 'card-atc' -%}
+                <input type="hidden" name="id" value="{{ cp.selected_or_first_available_variant.id }}">
+                <button class="btn {{ btnstyle }}" type="submit"{% unless cp.available %} disabled{% endunless %}>{% if cp.available %}{{ block.settings.button_label | default: 'Shop bundle' }}{% else %}Sold out{% endif %} {% render 'purelane-icon', name: 'arrow' %}</button>
+              {%- endform -%}
+            {%- else -%}
+              <a class="btn {{ btnstyle }}" href="{{ block.settings.button_link | default: '#bundles' }}">{{ block.settings.button_label | default: 'Shop bundle' }} {% render 'purelane-icon', name: 'arrow' %}</a>
+            {%- endif -%}
           </div>
         </article>
       {%- endfor -%}
@@ -106,7 +115,8 @@
         { "type": "text", "id": "save_badge", "label": "Save badge", "default": "Save ₹398" },
         { "type": "text", "id": "fine", "label": "Fine print", "default": "Inclusive of all taxes · COD available" },
         { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop bundle" },
-        { "type": "url", "id": "button_link", "label": "Button link" }
+        { "type": "product", "id": "product", "label": "Linked bundle product (enables add-to-cart)" },
+        { "type": "url", "id": "button_link", "label": "Button link (used only if no product)" }
       ]
     }
   ],
